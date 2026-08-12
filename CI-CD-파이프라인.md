@@ -3,8 +3,6 @@
 <html>
 <body>
 <!--StartFragment--><h1 data-section-id="b0k6v6" data-start="260" data-end="282" class="PDq2pG_selectionAnchorContainer">CI/CD Pipeline 설계 문서<span aria-hidden="true" class="PDq2pG_selectionAnchor"></span></h1>
-<p data-start="284" data-end="350"><strong data-start="284" data-end="294">프로젝트명:</strong> 2nd-Project)<br data-start="314" data-end="317">
-<strong data-start="317" data-end="325">작성자:</strong> 최윤재<br data-start="335" data-end="338">
 <strong data-start="338" data-end="345">버전:</strong> v1.0</p>
 <hr data-start="352" data-end="355">
 <h1 data-section-id="1xnakwh" data-start="357" data-end="364">1. 목적</h1>
