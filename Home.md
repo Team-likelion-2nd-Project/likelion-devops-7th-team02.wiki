@@ -112,17 +112,20 @@
 - VPC
 - Public / Private Subnet
 - Application Load Balancer
+- Application Load Balancer Controller
 - Amazon EKS
 - Amazon RDS for PostgreSQL
+- ExternalDNS
+- Ingress 
 - Route 53
 
 ### CI/CD
 
 - Self-managed GitLab
 - GitLab Runner
+- GitLab Container Registry
 - GitLab CI/CD Pipeline
 - Docker
-- Container Registry
 - Kubernetes Deploy
 
 ### Monitoring
