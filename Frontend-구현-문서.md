@@ -35,19 +35,19 @@ DevFlow 2차 프로젝트 Frontend에서 실제로 구현한 기능, API 연동,
 
 ## 목차
 
-1. [[개요](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#1-%EA%B0%9C%EC%9A%94)](#1-개요)
-2. [[주요 설계 결정](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#2-%EC%A3%BC%EC%9A%94-%EC%84%A4%EA%B3%84-%EA%B2%B0%EC%A0%95)](#2-주요-설계-결정)
-3. [[Frontend 구조](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#3-frontend-%EA%B5%AC%EC%A1%B0)](#3-frontend-구조)
-4. [[인증](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#4-%EC%9D%B8%EC%A6%9D)](#4-인증)
-5. [[권한 처리](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#5-%EA%B6%8C%ED%95%9C-%EC%B2%98%EB%A6%AC)](#5-권한-처리)
-6. [[기능별 구현](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#6-%EA%B8%B0%EB%8A%A5%EB%B3%84-%EA%B5%AC%ED%98%84)](#6-기능별-구현)
-7. [[ProjectDetailPage 리팩토링](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#7-projectdetailpage-%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81)](#7-projectdetailpage-리팩토링)
-8. [[공통 상태 처리](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#8-%EA%B3%B5%ED%86%B5-%EC%83%81%ED%83%9C-%EC%B2%98%EB%A6%AC)](#8-공통-상태-처리)
-9. [[스타일 관리](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#9-%EC%8A%A4%ED%83%80%EC%9D%BC-%EA%B4%80%EB%A6%AC)](#9-스타일-관리)
-10. [[빌드 및 배포 구성](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#10-%EB%B9%8C%EB%93%9C-%EB%B0%8F-%EB%B0%B0%ED%8F%AC-%EA%B5%AC%EC%84%B1)](#10-빌드-및-배포-구성)
-11. [[통합 테스트 결과](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#11-%ED%86%B5%ED%95%A9-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EA%B2%B0%EA%B3%BC)](#11-통합-테스트-결과)
-12. [[2차 제외 및 3차 검토 사항](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#12-2%EC%B0%A8-%EC%A0%9C%EC%99%B8-%EB%B0%8F-3%EC%B0%A8-%EA%B2%80%ED%86%A0-%EC%82%AC%ED%95%AD)](#12-2차-제외-및-3차-검토-사항)
-13. [[관련 문서](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#13-%EA%B4%80%EB%A0%A8-%EB%AC%B8%EC%84%9C)](#13-관련-문서)
+1. [[개요]](#1-개요)
+2. [[주요 설계 결정]](#2-주요-설계-결정)
+3. [[Frontend 구조]](#3-frontend-구조)
+4. [[인증]](#4-인증)
+5. [[권한 처리]](#5-권한-처리)
+6. [[기능별 구현]](#6-기능별-구현)
+7. [[ProjectDetailPage 리팩토링]](#7-projectdetailpage-리팩토링)
+8. [[공통 상태 처리]](#8-공통-상태-처리)
+9. [[스타일 관리]](#9-스타일-관리)
+10. [[빌드 및 배포 구성]](#10-빌드-및-배포-구성)
+11. [[통합 테스트 결과]](#11-통합-테스트-결과)
+12. [[2차 제외 및 3차 검토 사항]](#12-2차-제외-및-3차-검토-사항)
+13. [[관련 문서]](#13-관련-문서)
 
 ---
 
@@ -90,11 +90,11 @@ Backend와는 JWT Bearer Token 인증을 사용하는 REST API로 통신하며, 
 
 | 결정 | 배경 | 상세 |
 |---|---|---|
-| 프로젝트 날짜를 `createdAt`으로 표시 | 하위 리소스 변경이 `Project.updatedAt`에 반영되지 않음 | [[6.2](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#62-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%83%81%EC%84%B8)](#62-프로젝트-상세) |
-| 역할을 멤버 목록 기준으로 판별 | 프로젝트 목록 응답에 `role`이 없음 | [[5.1](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#51-%EC%97%AD%ED%95%A0-%ED%8C%90%EB%B3%84-%EA%B8%B0%EC%A4%80)](#51-역할-판별-기준) |
-| API 호출 경로 단일화 | 중복 호출과 화면 간 상태 불일치 방지 | [[3.1](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#31-api-%EC%9A%94%EC%B2%AD-%EA%B2%BD%EB%A1%9C-%EA%B7%9C%EC%B9%99)](#31-api-요청-경로-규칙) |
-| Health 조회 상태 분리 | Health 장애가 다른 화면 렌더링에 영향을 주지 않도록 | [[7.3](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#73-custom-hook)](#73-custom-hook) |
-| Dockerfile Build Argument 기본값 지정 | CI에서 환경변수 미전달 시 API 경로 누락 | [[10.3](https://claude.ai/cowork/local_bfea2785-f841-461b-af70-e15ac54fe5bf#103-dockerfile)](#103-dockerfile) |
+| 프로젝트 날짜를 `createdAt`으로 표시 | 하위 리소스 변경이 `Project.updatedAt`에 반영되지 않음 | [[6.2]](#62-프로젝트-상세) |
+| 역할을 멤버 목록 기준으로 판별 | 프로젝트 목록 응답에 `role`이 없음 | [[5.1]](#51-역할-판별-기준) |
+| API 호출 경로 단일화 | 중복 호출과 화면 간 상태 불일치 방지 | [[3.1]](#31-api-요청-경로-규칙) |
+| Health 조회 상태 분리 | Health 장애가 다른 화면 렌더링에 영향을 주지 않도록 | [[7.3]](#73-custom-hook) |
+| Dockerfile Build Argument 기본값 지정 | CI에서 환경변수 미전달 시 API 경로 누락 | [[10.3]](#103-dockerfile) |
 
 ---
 
