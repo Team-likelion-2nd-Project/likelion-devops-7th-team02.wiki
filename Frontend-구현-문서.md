@@ -681,7 +681,7 @@ React Warning             0
 
 ### GitHub Wiki
 
-* [[Home]](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki)
+* [[Home]]
 * [[기능 요구사항]]
 * [[비기능 요구사항]]
 * [[API 명세서]]
