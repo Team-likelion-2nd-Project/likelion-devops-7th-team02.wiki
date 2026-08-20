@@ -23,7 +23,7 @@ DevFlow 2차 프로젝트 Frontend에서 실제로 구현한 기능, API 연동,
 
 | 내용 | 문서 |
 |---|---|
-| 사용 기술 목록 | [기술 스택](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D) |
+| 사용 기술 목록 | [[기술 스택]] |
 | Repository 전체 디렉터리 구조 | [프로젝트 구조](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0) |
 | API 요청 · 응답 명세 | [API 명세서](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C) |
 | 문제 발생 이력과 해결 과정 | [트러블슈팅](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85) |
