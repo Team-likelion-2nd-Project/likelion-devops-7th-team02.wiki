@@ -12,7 +12,7 @@
 
 </body></html><!--EndFragment-->
 </body>
-</html># 기능별 구현 문서 Frontend
+</html># Frontend 구현 문서
 
 DevFlow 2차 프로젝트 Frontend에서 실제로 구현한 기능, API 연동, 상태 처리, 배포 구성과 주요 설계 결정을 정리한 문서입니다.
 
