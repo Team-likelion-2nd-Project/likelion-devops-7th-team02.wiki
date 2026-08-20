@@ -26,10 +26,10 @@ DevFlow 2차 프로젝트 Frontend에서 실제로 구현한 기능, API 연동,
 
 | 내용 | 문서 |
 |---|---|
-| 사용 기술 목록 | [[기술 스택](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D) |
-| Repository 전체 디렉터리 구조 | [[프로젝트 구조](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0) |
-| API 요청 · 응답 명세 | [[API 명세서](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C) |
-| 문제 발생 이력과 해결 과정 | [[트러블슈팅](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85) |
+| 사용 기술 목록 | [[기술 스택](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)] |
+| Repository 전체 디렉터리 구조 | [[프로젝트 구조](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0)] |
+| API 요청 · 응답 명세 | [[API 명세서](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)] |
+| 문제 발생 이력과 해결 과정 | [[트러블슈팅](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)] |
 
 ---
 
@@ -100,7 +100,7 @@ Backend와는 JWT Bearer Token 인증을 사용하는 REST API로 통신하며, 
 
 ## 3. Frontend 구조
 
-Repository 전체 디렉터리 구조는 [[프로젝트 구조](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0) 문서에서 관리하며, 본 절에서는 `frontend/src` 내부의 책임 구분을 정리합니다.
+Repository 전체 디렉터리 구조는 [[프로젝트 구조](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0)] 문서에서 관리하며, 본 절에서는 `frontend/src` 내부의 책임 구분을 정리합니다.
 
 | 폴더 | 책임 | 주요 구성 |
 |---|---|---|
@@ -237,7 +237,7 @@ const isOwner =
 
 ## 6. 기능별 구현
 
-각 API의 요청 · 응답 형식은 [[API 명세서](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C) 문서를 따르며, 본 절에서는 Frontend가 실제로 사용하는 API와 화면 처리 방식을 정리합니다.
+각 API의 요청 · 응답 형식은 [[API 명세서](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)] 문서를 따르며, 본 절에서는 Frontend가 실제로 사용하는 API와 화면 처리 방식을 정리합니다.
 
 ### 6.1 프로젝트 목록
 
@@ -483,7 +483,7 @@ Backend의 상세 예외 메시지나 내부 정보는 사용자 화면에 노�
 
 ## 10. 빌드 및 배포 구성
 
-Pipeline 단계와 배포 흐름 전반은 [[CI CD 파이프라인](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8) 문서에서 관리하며, 본 절에서는 Frontend 이미지 구성과 환경변수 처리 방식을 정리합니다.
+Pipeline 단계와 배포 흐름 전반은 [[CI CD 파이프라인](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8)] 문서에서 관리하며, 본 절에서는 Frontend 이미지 구성과 환경변수 처리 방식을 정리합니다.
 
 ### 10.1 환경변수
 
@@ -558,7 +558,7 @@ Node 환경에서 React Build
 
 `VITE_API_BASE_URL`의 기본값을 `/api`로 지정하여, GitLab CI에서 Build Argument를 전달하지 않아도 정상적인 API 경로가 적용되도록 구성했습니다.
 
-> 배포 환경에서 발생한 API 경로 누락 문제의 원인 분석과 해결 과정은 [[트러블슈팅](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85) 문서에서 확인할 수 있습니다.
+> 배포 환경에서 발생한 API 경로 누락 문제의 원인 분석과 해결 과정은 [[트러블슈팅](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)] 문서에서 확인할 수 있습니다.
 
 ---
 
@@ -627,21 +627,21 @@ React Warning             0
 
 ### GitHub Wiki
 
-* [[DevFlow Wiki Home](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki)
-* [[기능 요구사항](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EB%8A%A5-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EB%8A%A5-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)
-* [[비기능 요구사항](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EB%B9%84%EA%B8%B0%EB%8A%A5-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EB%B9%84%EA%B8%B0%EB%8A%A5-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)
-* [[API 명세서](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)
-* [[ERD](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/ERD)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/ERD)
-* [[기술 스택](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
-* [[프로젝트 구조](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0)
-* [[시스템 아키텍처](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)
-* [[AWS 인프라 아키텍처](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/AWS-%EC%9D%B8%ED%94%84%EB%9D%BC-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/AWS-%EC%9D%B8%ED%94%84%EB%9D%BC-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)
-* [[Kubernetes 구성](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/Kubernetes-%EA%B5%AC%EC%84%B1)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/Kubernetes-%EA%B5%AC%EC%84%B1)
-* [[CI CD 파이프라인](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8)
-* [[모니터링 구성](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B5%AC%EC%84%B1)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B5%AC%EC%84%B1)
-* [[인프라 배포 가이드](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EC%9D%B8%ED%94%84%EB%9D%BC-%EB%B0%B0%ED%8F%AC-%EA%B0%80%EC%9D%B4%EB%93%9C)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EC%9D%B8%ED%94%84%EB%9D%BC-%EB%B0%B0%ED%8F%AC-%EA%B0%80%EC%9D%B4%EB%93%9C)
-* [[Git 브랜치 전략](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5)
-* [[트러블슈팅](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)
+* [[DevFlow Wiki Home](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki)]
+* [[기능 요구사항](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EB%8A%A5-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)]
+* [[비기능 요구사항](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EB%B9%84%EA%B8%B0%EB%8A%A5-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)]
+* [[API 명세서](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)]
+* [[ERD](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/ERD)]
+* [[기술 스택](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)]
+* [[프로젝트 구조](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0)]
+* [[시스템 아키텍처](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)]
+* [[AWS 인프라 아키텍처](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/AWS-%EC%9D%B8%ED%94%84%EB%9D%BC-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)]
+* [[Kubernetes 구성](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/Kubernetes-%EA%B5%AC%EC%84%B1)]
+* [[CI CD 파이프라인](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8)]
+* [[모니터링 구성](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B5%AC%EC%84%B1)]
+* [[인프라 배포 가이드](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EC%9D%B8%ED%94%84%EB%9D%BC-%EB%B0%B0%ED%8F%AC-%EA%B0%80%EC%9D%B4%EB%93%9C)]
+* [[Git 브랜치 전략](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5)]
+* [[트러블슈팅](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)]
 
 ### Repository
 
