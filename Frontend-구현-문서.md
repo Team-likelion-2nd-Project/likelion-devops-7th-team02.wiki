@@ -235,7 +235,7 @@ Storage에서 관리하는 값은 `accessToken`과 `tokenType` 두 가지입니�
 - 비밀번호 8자 이상
 - 비밀번호와 비밀번호 확인 값 일치
 
-비밀번호 확인 값은 Frontend 검증에만 사용하며 Backend로 전달하지 않습니다.
+이메일 중복은 Frontend에서 사전 확인할 수 없으므로 Backend의 `DUPLICATE_EMAIL` 응답으로 처리하며, 비밀번호 확인 값 일치는 Frontend 전용 검증입니다.
 
 ---
 
