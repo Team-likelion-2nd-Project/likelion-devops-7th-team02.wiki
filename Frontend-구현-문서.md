@@ -1,7 +1,6 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>기능별 구현 문서 Frontend</h1>
-<p>DevFlow 2차 프로젝트 Frontend에서 실제로 구현한 기능, API 연동, 상태 처리, 배포 구성과 주요 설계 결정을 정리한 문서입니다.</p>
+
+기능별 구현 문서 Frontend
+DevFlow 2차 프로젝트 Frontend에서 실제로 구현한 기능, API 연동, 상태 처리, 배포 구성과 주요 설계 결정을 정리한 문서입니다.
 
 구분 | 내용
 -- | --
@@ -10,9 +9,7 @@
 기준 시점 | DevFlow 2차 프로젝트 MVP 구현 완료
 최종 수정일 | 2026-08-19
 
-</body></html><!--EndFragment-->
-</body>
-</html># Frontend 구현 문서
+# Frontend 구현 문서
 
 DevFlow 2차 프로젝트 Frontend에서 실제로 구현한 기능, API 연동, 상태 처리, 배포 구성과 주요 설계 결정을 정리한 문서입니다.
 
@@ -26,28 +23,28 @@ DevFlow 2차 프로젝트 Frontend에서 실제로 구현한 기능, API 연동,
 
 | 내용 | 문서 |
 |---|---|
-| 사용 기술 목록 | [[기술 스택](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)] |
-| Repository 전체 디렉터리 구조 | [[프로젝트 구조](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0)] |
-| API 요청 · 응답 명세 | [[API 명세서](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)] |
-| 문제 발생 이력과 해결 과정 | [[트러블슈팅](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)] |
+| 사용 기술 목록 | [기술 스택](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D) |
+| Repository 전체 디렉터리 구조 | [프로젝트 구조](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0) |
+| API 요청 · 응답 명세 | [API 명세서](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C) |
+| 문제 발생 이력과 해결 과정 | [트러블슈팅](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85) |
 
 ---
 
 ## 목차
 
-1. [[개요]](#1-개요)
-2. [[주요 설계 결정]](#2-주요-설계-결정)
-3. [[Frontend 구조]](#3-frontend-구조)
-4. [[인증]](#4-인증)
-5. [[권한 처리]](#5-권한-처리)
-6. [[기능별 구현]](#6-기능별-구현)
-7. [[ProjectDetailPage 리팩토링]](#7-projectdetailpage-리팩토링)
-8. [[공통 상태 처리]](#8-공통-상태-처리)
-9. [[스타일 관리]](#9-스타일-관리)
-10. [[빌드 및 배포 구성]](#10-빌드-및-배포-구성)
-11. [[통합 테스트 결과]](#11-통합-테스트-결과)
-12. [[2차 제외 및 3차 검토 사항]](#12-2차-제외-및-3차-검토-사항)
-13. [[관련 문서]](#13-관련-문서)
+1. [개요](#1-개요)
+2. [주요 설계 결정](#2-주요-설계-결정)
+3. [Frontend 구조](#3-frontend-구조)
+4. [인증](#4-인증)
+5. [권한 처리](#5-권한-처리)
+6. [기능별 구현](#6-기능별-구현)
+7. [ProjectDetailPage 리팩토링](#7-projectdetailpage-리팩토링)
+8. [공통 상태 처리](#8-공통-상태-처리)
+9. [스타일 관리](#9-스타일-관리)
+10. [빌드 및 배포 구성](#10-빌드-및-배포-구성)
+11. [통합 테스트 결과](#11-통합-테스트-결과)
+12. [2차 제외 및 3차 검토 사항](#12-2차-제외-및-3차-검토-사항)
+13. [관련 문서](#13-관련-문서)
 
 ---
 
@@ -90,26 +87,29 @@ Backend와는 JWT Bearer Token 인증을 사용하는 REST API로 통신하며, 
 
 | 결정 | 배경 | 상세 |
 |---|---|---|
-| 프로젝트 날짜를 `createdAt`으로 표시 | 하위 리소스 변경이 `Project.updatedAt`에 반영되지 않음 | [[6.2]](#62-프로젝트-상세) |
-| 역할을 멤버 목록 기준으로 판별 | 프로젝트 목록 응답에 `role`이 없음 | [[5.1]](#51-역할-판별-기준) |
-| API 호출 경로 단일화 | 중복 호출과 화면 간 상태 불일치 방지 | [[3.1]](#31-api-요청-경로-규칙) |
-| Health 조회 상태 분리 | Health 장애가 다른 화면 렌더링에 영향을 주지 않도록 | [[7.3]](#73-custom-hook) |
-| Dockerfile Build Argument 기본값 지정 | CI에서 환경변수 미전달 시 API 경로 누락 | [[10.3]](#103-dockerfile) |
+| 프로젝트 날짜를 `createdAt`으로 표시 | 하위 리소스 변경이 `Project.updatedAt`에 반영되지 않음 | [6.2](#62-프로젝트-상세) |
+| 역할을 멤버 목록 기준으로 판별 | 프로젝트 목록 응답에 `role`이 없음 | [5.1](#51-역할-판별-기준) |
+| API 호출 경로 단일화 | 중복 호출과 화면 간 상태 불일치 방지 | [3.1](#31-api-요청-경로-규칙) |
+| Health 조회 상태 분리 | Health 장애가 다른 화면 렌더링에 영향을 주지 않도록 | [7.3](#73-custom-hook) |
+| Dockerfile Build Argument 기본값 지정 | CI에서 환경변수 미전달 시 API 경로 누락 | [10.3](#103-dockerfile) |
+| 인증 정보를 `sessionStorage`에 저장 | `localStorage`가 동일 Origin의 창·탭에서 공유되어 계정 정보가 덮어써짐 | [4.2](#42-access-token-처리) |
 
 ---
 
 ## 3. Frontend 구조
 
-Repository 전체 디렉터리 구조는 [[프로젝트 구조](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0)] 문서에서 관리하며, 본 절에서는 `frontend/src` 내부의 책임 구분을 정리합니다.
+Repository 전체 디렉터리 구조는 [프로젝트 구조](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0) 문서에서 관리하며, 본 절에서는 `frontend/src` 내부의 책임 구분을 정리합니다.
 
 | 폴더 | 책임 | 주요 구성 |
 |---|---|---|
-| `api` | Backend 요청 함수와 Axios 공통 설정 | `client`, `authApi`, `projectApi`, `memberApi`, `taskApi`, `healthApi` |
-| `components` | 화면 영역별 UI와 사용자 입력 | `common`, `project`, `member`, `task`, `health` |
+| `api` | Backend 요청 함수와 Axios 공통 설정 | `axios`, `authApi`, `projectApi`, `memberApi`, `taskApi`, `healthApi` |
+| `components` | 화면 영역별 UI와 사용자 입력 | `project`, `member`, `task`, `health` |
+| `contexts` | 전역 상태 관리 | `ProjectProvider` |
 | `hooks` | 화면 단위 데이터 조회와 상태 갱신 흐름 | `useProjectDetailData` |
 | `pages` | Route 단위 화면과 하위 컴포넌트 조합 | `LoginPage`, `SignupPage`, `ProjectListPage`, `ProjectDetailPage` |
-| `routes` | Route 정의와 인증 Route 보호 | `ProtectedRoute` |
-| `utils` | 역할 판별, Task 정규화 등 순수 함수 | — |
+| `routes` | Route 정의와 인증 Route 보호 | `AppRouter` |
+| `utils` | 인증 저장소, 역할 판별, Task 정규화 등 순수 함수 | `authStorage` |
+
 
 ### 3.1 API 요청 경로 규칙
 
@@ -133,7 +133,7 @@ Page 또는 Custom Hook
 | `/projects` | 프로젝트 목록 | O |
 | `/projects/:projectId` | 프로젝트 상세 | O |
 
-인증이 필요한 Route는 `ProtectedRoute`로 감싸며, 저장된 Access Token이 없는 경우 로그인 화면으로 이동합니다.
+인증이 필요한 Route는 `AppRouter`에서 `sessionStorage`의 Access Token 유무를 확인하며, Token이 없으면 로그인 화면으로 이동합니다.
 
 Health 상태는 독립 화면을 만들지 않고 프로젝트 상세 화면의 컴포넌트(`HealthSection`, `ServiceStatusPanel`)에서 표시합니다.
 
@@ -153,28 +153,79 @@ Health 상태는 독립 화면을 만들지 않고 프로젝트 상세 화면의
 
 ### 4.2 Access Token 처리
 
-로그인 성공 시 응답의 `accessToken`을 저장하고, 인증이 필요한 요청에 다음 Header를 포함합니다.
+로그인 성공 시 응답의 `accessToken`과 `tokenType`을 `sessionStorage`에 저장합니다.
 
-```text
-Authorization: Bearer {accessToken}
+인증 정보 접근은 여러 파일에서 직접 처리하지 않고 `src/utils/authStorage.js`로 일원화합니다.
+
+| 함수 | 역할 |
+|---|---|
+| `getAccessToken` / `setAccessToken` / `removeAccessToken` | Access Token 조회 · 저장 · 삭제 |
+| `getTokenType` / `setTokenType` / `removeTokenType` | Token Type 조회 · 저장 · 삭제 (기본값 `Bearer`) |
+| `clearAuthStorage` | 인증 정보 일괄 삭제 |
+
+Axios 요청 인터셉터에서 현재 탭의 저장소를 읽어 Header를 구성하므로, 개별 API 함수는 Token을 직접 다루지 않습니다.
+
+```js
+const accessToken = getAccessToken()
+const tokenType = getTokenType()
+
+if (accessToken) {
+  config.headers.Authorization = `${tokenType} ${accessToken}`
+}
 ```
 
-Axios 요청 인터셉터에서 Header를 자동으로 추가하므로 개별 API 함수는 Token을 직접 다루지 않습니다. 로그인과 회원가입 요청에는 인증 Header를 사용하지 않습니다.
+로그인과 회원가입 요청에는 인증 Header를 사용하지 않습니다.
+
+#### 저장소 선택 기준
+
+초기에는 `localStorage`를 사용했으나, 동일 Origin의 창과 탭이 저장소를 공유하기 때문에 여러 계정으로 동시에 로그인하면 마지막 로그인 계정의 Token이 기존 Token을 덮어썼습니다.
+
+```text
+창 A에서 OWNER 로그인   → localStorage에 OWNER Token 저장
+창 B에서 MEMBER 로그인  → 동일 저장소에 MEMBER Token 저장
+결과                    → 두 창 모두 MEMBER 계정으로 동작
+```
+
+Backend는 계정별 JWT를 정상 발급하고 있었으며, 원인은 Frontend의 저장소 선택이었습니다.
+
+탭 단위로 분리되는 `sessionStorage`로 변경하여 다음 동작을 확보했습니다.
+
+| 상황 | 동작 |
+|---|---|
+| 서로 다른 탭에서 다른 계정 로그인 | 각 탭의 인증 정보가 독립적으로 유지 |
+| 같은 탭에서 새로고침 | 로그인 상태 유지 |
+| 한 탭에서 로그아웃 | 다른 탭의 로그인 상태에 영향 없음 |
+| 탭을 닫음 | 해당 탭의 인증 정보 제거 |
+
+권한별 UI 동작을 OWNER와 MEMBER 계정으로 동시에 검증할 수 있어, 개발 중 권한 테스트에도 유리합니다.
+
+> 탭을 닫으면 재로그인이 필요한 점은 `sessionStorage`의 특성입니다. 로그인 상태를 장기간 유지하려면 Refresh Token 도입이 필요하며, 3차에서 검토합니다.
 
 ### 4.3 인증 실패 처리
 
 ```text
 인증 실패 응답 확인
-→ 저장된 Access Token 및 사용자 정보 제거
+→ clearAuthStorage() 로 인증 정보 제거
 → 로그인 화면 이동
 → 인증 만료 또는 로그인 필요 안내
 ```
-
-현재 Backend의 Spring Security 설정에 따라 JWT가 없거나 잘못된 요청이 `403 Forbidden`으로 반환되는 경우가 있어, Frontend에서는 인증 실패와 권한 부족을 함께 고려하여 처리합니다.
+Header의 로그아웃도 동일하게 `clearAuthStorage()`를 호출한 뒤 로그인 화면으로 이동합니다.
+현재 Backend의 Spring Security 설정에 따라 JWT가 없거나 잘못된 요청이 `403 Forbidden`으로 반환되는 경우가 있어, Frontend에서는 인증 실패와 권한 부족을 함께 고려하여 처리합니다. 
 
 > 인증 실패 응답을 `401 Unauthorized`로 통일하는 작업은 Backend 인증 구조 개선 시 함께 검토합니다.
 
-### 4.4 회원가입 입력 검증
+### 4.4 사용자 정보 관리
+
+Storage에서 관리하는 값은 `accessToken`과 `tokenType` 두 가지입니다.
+
+현재 로그인한 사용자 정보(`currentUser`)는 Storage가 아니라 `ProjectProvider`의 React Context 상태로 관리하며, 로그인 이후 `GET /api/users/me` 응답으로 채웁니다.
+
+| 값 | 관리 위치 | 이유 |
+|---|---|---|
+| `accessToken` · `tokenType` | `sessionStorage` | 새로고침 후에도 인증 유지 필요 |
+| `currentUser` | React Context | 화면 렌더링에만 사용, Token으로 언제든 재조회 가능 |
+
+### 4.5 회원가입 입력 검증
 
 요청 전 Frontend에서 다음을 확인합니다.
 
@@ -237,7 +288,7 @@ const isOwner =
 
 ## 6. 기능별 구현
 
-각 API의 요청 · 응답 형식은 [[API 명세서](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)] 문서를 따르며, 본 절에서는 Frontend가 실제로 사용하는 API와 화면 처리 방식을 정리합니다.
+각 API의 요청 · 응답 형식은 [API 명세서](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C) 문서를 따르며, 본 절에서는 Frontend가 실제로 사용하는 API와 화면 처리 방식을 정리합니다.
 
 ### 6.1 프로젝트 목록
 
@@ -483,7 +534,7 @@ Backend의 상세 예외 메시지나 내부 정보는 사용자 화면에 노�
 
 ## 10. 빌드 및 배포 구성
 
-Pipeline 단계와 배포 흐름 전반은 [[CI CD 파이프라인](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8)] 문서에서 관리하며, 본 절에서는 Frontend 이미지 구성과 환경변수 처리 방식을 정리합니다.
+Pipeline 단계와 배포 흐름 전반은 [CI CD 파이프라인](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8) 문서에서 관리하며, 본 절에서는 Frontend 이미지 구성과 환경변수 처리 방식을 정리합니다.
 
 ### 10.1 환경변수
 
@@ -558,7 +609,7 @@ Node 환경에서 React Build
 
 `VITE_API_BASE_URL`의 기본값을 `/api`로 지정하여, GitLab CI에서 Build Argument를 전달하지 않아도 정상적인 API 경로가 적용되도록 구성했습니다.
 
-> 배포 환경에서 발생한 API 경로 누락 문제의 원인 분석과 해결 과정은 [[트러블슈팅](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)] 문서에서 확인할 수 있습니다.
+> 배포 환경에서 발생한 API 경로 누락 문제의 원인 분석과 해결 과정은 [트러블슈팅](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85) 문서에서 확인할 수 있습니다.
 
 ---
 
@@ -578,6 +629,8 @@ Frontend 화면과 Browser Developer Tools의 Network 탭을 기준으로 주요
 | 브라우저 | Console Error, React Warning, 의도하지 않은 Network 오류 |
 | 안정성 | 중복 요청 방지, 오류 발생 시 기존 상태 유지 |
 | Build | Production Build 및 Docker Image 생성 |
+| 다중 계정 | 두 창에서 OWNER · MEMBER 동시 로그인 시 인증 정보 독립 유지 |
+| 세션 | 새로고침 후 로그인 유지, 한 창 로그아웃 시 다른 창 영향 없음 |
 
 ```text
 전체 테스트 결과          PASS
@@ -620,6 +673,7 @@ React Warning             0
 | 모니터링 | CloudWatch 및 Kubernetes 운영 지표 시각화 |
 | 연계 | 모니터링 경고와 장애 대응 Task 연결 |
 | 스타일 | CSS 변수 기반 테마 구조 |
+| 인증 | Refresh Token 도입 및 로그인 유지 정책 |
 
 ---
 
@@ -627,21 +681,21 @@ React Warning             0
 
 ### GitHub Wiki
 
-* [[DevFlow Wiki Home](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki)]
-* [[기능 요구사항](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EB%8A%A5-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)]
-* [[비기능 요구사항](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EB%B9%84%EA%B8%B0%EB%8A%A5-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)]
-* [[API 명세서](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)]
-* [[ERD](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/ERD)]
-* [[기술 스택](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)]
-* [[프로젝트 구조](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0)]
-* [[시스템 아키텍처](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)]
-* [[AWS 인프라 아키텍처](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/AWS-%EC%9D%B8%ED%94%84%EB%9D%BC-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)]
-* [[Kubernetes 구성](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/Kubernetes-%EA%B5%AC%EC%84%B1)]
-* [[CI CD 파이프라인](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8)]
-* [[모니터링 구성](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B5%AC%EC%84%B1)]
-* [[인프라 배포 가이드](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EC%9D%B8%ED%94%84%EB%9D%BC-%EB%B0%B0%ED%8F%AC-%EA%B0%80%EC%9D%B4%EB%93%9C)]
-* [[Git 브랜치 전략](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5)]
-* [[트러블슈팅](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)]
+* [DevFlow Wiki Home](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki)
+* [기능 요구사항](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EB%8A%A5-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)
+* [비기능 요구사항](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EB%B9%84%EA%B8%B0%EB%8A%A5-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)
+* [API 명세서](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)
+* [ERD](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/ERD)
+* [기술 스택](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
+* [프로젝트 구조](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0)
+* [시스템 아키텍처](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)
+* [AWS 인프라 아키텍처](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/AWS-%EC%9D%B8%ED%94%84%EB%9D%BC-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)
+* [Kubernetes 구성](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/Kubernetes-%EA%B5%AC%EC%84%B1)
+* [CI CD 파이프라인](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8)
+* [모니터링 구성](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B5%AC%EC%84%B1)
+* [인프라 배포 가이드](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%EC%9D%B8%ED%94%84%EB%9D%BC-%EB%B0%B0%ED%8F%AC-%EA%B0%80%EC%9D%B4%EB%93%9C)
+* [Git 브랜치 전략](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5)
+* [트러블슈팅](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)
 
 ### Repository
 
