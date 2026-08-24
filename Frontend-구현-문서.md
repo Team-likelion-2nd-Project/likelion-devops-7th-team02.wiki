@@ -1,5 +1,3 @@
-
-기능별 구현 문서 Frontend
 DevFlow 2차 프로젝트 Frontend에서 실제로 구현한 기능, API 연동, 상태 처리, 배포 구성과 주요 설계 결정을 정리한 문서입니다.
 
 구분 | 내용
@@ -103,12 +101,12 @@ Repository 전체 디렉터리 구조는 [[프로젝트 구조]] 문서에서 �
 | 폴더 | 책임 | 주요 구성 |
 |---|---|---|
 | `api` | Backend 요청 함수와 Axios 공통 설정 | `axios`, `authApi`, `projectApi`, `memberApi`, `taskApi`, `healthApi` |
-| `components` | 화면 영역별 UI와 사용자 입력 | `project`, `member`, `task`, `health` |
-| `contexts` | 전역 상태 관리 | `ProjectProvider` |
+| `components` | 화면 영역별 UI와 사용자 입력 | `TaskBoard`, `MemberPanel`, `ProjectInfoPanel`, `HealthSection`, `ServiceStatusPanel`, `Header`, `Loading`, `ErrorMessage` |
+| `context` | 전역 상태 관리 | `ProjectContext`, `ProjectProvider` |
 | `hooks` | 화면 단위 데이터 조회와 상태 갱신 흐름 | `useProjectDetailData` |
 | `pages` | Route 단위 화면과 하위 컴포넌트 조합 | `LoginPage`, `SignupPage`, `ProjectListPage`, `ProjectDetailPage` |
 | `routes` | Route 정의와 인증 Route 보호 | `AppRouter` |
-| `utils` | 인증 저장소, 역할 판별, Task 정규화 등 순수 함수 | `authStorage` |
+| `utils` | 인증 저장소, 역할 판별, Task 정규화 | `authStorage`, `projectRole`, `task`, `date` |
 
 
 ### 3.1 API 요청 경로 규칙
@@ -485,6 +483,9 @@ Backend 오류 응답의 `code`를 기준으로 사용자 메시지를 매핑합
 
 | Error Code | 사용자 메시지 |
 |---|---|
+| `INVALID_CREDENTIALS` | 이메일 또는 비밀번호가 올바르지 않습니다. |
+| `NOT_FOUND` | 요청한 정보를 찾을 수 없습니다. |
+| `PROJECT_MEMBER_NOT_FOUND` | 프로젝트 멤버를 찾을 수 없습니다. |
 | `INVALID_REQUEST` | 입력한 정보를 다시 확인해주세요. |
 | `UNAUTHORIZED` | 로그인이 필요하거나 인증이 만료되었습니다. |
 | `FORBIDDEN` | 해당 기능을 사용할 권한이 없습니다. |
@@ -535,7 +536,7 @@ Backend의 상세 예외 메시지나 내부 정보는 사용자 화면에 노�
 
 ## 10. 빌드 및 배포 구성
 
-Pipeline 단계와 배포 흐름 전반은 [CI CD 파이프라인](https://github.com/Team-likelion-2nd-Project/likelion-devops-7th-team02/wiki/CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8) 문서에서 관리하며, 본 절에서는 Frontend 이미지 구성과 환경변수 처리 방식을 정리합니다.
+Pipeline 단계와 배포 흐름 전반은 [[CI CD 파이프라인]] 문서에서 관리하며, 본 절에서는 Frontend 이미지 구성과 환경변수 처리 방식을 정리합니다.
 
 ### 10.1 환경변수
 
@@ -639,7 +640,14 @@ Console Error             0
 React Warning             0
 의도하지 않은 4xx / 5xx   0
 ```
+안정성 테스트 과정에서 다음 문제를 발견하여 수정했습니다.
 
+- 무효한 Access Token 상태에서 조회 실패 화면에 머무르던 문제
+- 긴 문자열 입력 시 요소가 컨테이너를 벗어나던 문제
+- 프로젝트 생성일이 ISO 원본 문자열로 노출되던 문제
+- 담당자 목록이 존재하지 않는 필드를 key로 사용하던 문제
+
+화면 진입 시 프로젝트별 멤버·Task를 개별 조회하는 문제는 Backend 응답 개선이 필요하여 3차로 이월했습니다.
 ---
 
 ## 12. 2차 제외 및 3차 검토 사항
@@ -668,6 +676,7 @@ React Warning             0
 | 구분 | 검토 내용 |
 |---|---|
 | 화면 구조 | 프로젝트 내부 메뉴 분리 (대시보드 · Task · 모니터링 · 멤버·설정) |
+| 성능 | 프로젝트 목록 응답 개선(`memberCount`·`taskCount`·`myRole`)을 통한 프로젝트별 개별 조회 제거 |
 | Task | 수정 · 삭제, 검색 · 필터, 상세 Drawer, 칸반 Drag & Drop |
 | 협업 | 댓글, 알림 |
 | 권한 | 프로젝트 권한 처리 고도화 |
